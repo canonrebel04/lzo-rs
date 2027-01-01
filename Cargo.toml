@@ -1,0 +1,22 @@
+[package]
+name = "lzo-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Pure Rust LZO1X compressor and decompressor — byte-identical to C LZO 2.10"
+license = "GPL-2.0-or-later"
+
+[dependencies]
+
+[features]
+c-reference = []
+
+[build-dependencies]
+cc = { version = "1.0", features = ["parallel"] }
+
+[dev-dependencies]
+rand = "0.9"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
